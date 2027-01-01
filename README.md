@@ -52,7 +52,10 @@ and review them, and an admin manages the catalogue. Inside the app the name is 
 | --- | --- | --- |
 | ![Home on a phone](screenshots/mobile-home.jpg) | ![Movie on a phone](screenshots/mobile-movie.jpg) | ![Dashboard on a phone](screenshots/mobile-admin.jpg) |
 
-The movies, people and reviews shown are invented and the pictures are generated drawings.
+The movie titles, cast and crew credits and release dates are real and belong to their owners.
+They were checked on Wikipedia and Wikidata. The storylines, artwork, trailers, reviews and ratings
+are demo content: every trailer is the same placeholder clip, and no official posters or photos are
+used. This project is not affiliated with the films or the people in them.
 
 ## Tech stack
 
@@ -135,7 +138,7 @@ backend/
   src/controllers/   what each request does
   src/services/      ratings, one-time codes, uploads and email
   src/models/        User, Actor, Movie, Review and OneTimeToken
-  seed/              demo data, generated pictures and a sample trailer
+  seed/              demo data, original artwork and a placeholder trailer
   test/              API tests
 frontend/src/
   api/               one file of calls per area, on one shared client

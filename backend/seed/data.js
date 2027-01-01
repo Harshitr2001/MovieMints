@@ -1,4 +1,5 @@
-// Every title, person and review here is invented, and the pictures are generated drawings.
+// Titles, credits and release dates are real and were checked on Wikipedia and Wikidata.
+// Storylines, pictures, reviews and ratings are made up for this demo.
 
 export const DEMO_PASSWORD = 'MovieMints@123';
 
@@ -12,342 +13,371 @@ export const users = {
     email: email('new'),
     isVerified: false,
   },
-  asha: { name: 'Asha', email: email('asha') },
-  kabir: { name: 'Kabir', email: email('kabir') },
-  meher: { name: 'Meher', email: email('meher') },
+  asha: { name: 'Asha (demo)', email: email('asha') },
+  kabir: { name: 'Kabir (demo)', email: email('kabir') },
+  meher: { name: 'Meher (demo)', email: email('meher') },
 };
 
-/** In the order of the numbered pictures in assets/avatars. */
-export const actors = {
-  ishani: {
-    name: 'Ishani Talverkar',
-    gender: 'female',
-    about:
-      'Trained in street theatre before moving to films. Known for quiet, watchful leads.',
-  },
-  rudransh: {
-    name: 'Rudransh Pillaiwar',
-    gender: 'male',
-    about: 'A character actor who has played more station masters than anyone.',
-  },
-  kaveri: {
-    name: 'Kaveri Ambalkar',
-    gender: 'female',
-    about: 'Writes and acts. Her scripts usually begin in a kitchen.',
-  },
-  nihal: {
-    name: 'Nihal Barotiwala',
-    gender: 'male',
-    about: 'Came to films through college comedy and never lost the timing.',
-  },
-  sulochana: {
-    name: 'Sulochana Devrukhe',
-    gender: 'female',
-    about: 'Four decades on stage and screen, most often as the sharpest aunt.',
-  },
-  devak: {
-    name: 'Devak Rathviraj',
-    gender: 'male',
-    about: 'Director and writer of slow thrillers set far away from cities.',
-  },
-  oorja: {
-    name: 'Oorja Kelharane',
-    gender: 'female',
-    about: 'A singer who now plays singers, and sometimes detectives.',
-  },
-  samarjit: {
-    name: 'Samarjit Bhoslekar',
-    gender: 'male',
-    about: 'A former swimmer with a run of sea stories behind him.',
-  },
-  pallavika: {
-    name: 'Pallavika Naironi',
-    gender: 'female',
-    about: 'Directs family dramas with large casts and very small houses.',
-  },
-  firoz: {
-    name: 'Firoz Daruwalkar',
-    gender: 'male',
-    about:
-      'Retired from banking at fifty to act. Plays honest men with secrets.',
-  },
-  tanvika: {
-    name: 'Tanvika Sehranpuri',
-    gender: 'female',
-    about: 'Does her own stunts and prefers stories that need them.',
-  },
-  ahaan: {
-    name: 'Ahaan Mirchandwar',
-    gender: 'male',
-    about: 'A writer first. Acts when nobody else fits the part.',
-  },
-};
+const women = [
+  'Ahsaas Channa',
+  'Aneet Padda',
+  'Ashwiny Iyer Tiwari',
+  'Deepika Padukone',
+  'Diana Penty',
+  'Geetanjali Kulkarni',
+  'Kalki Koechlin',
+  'Katrina Kaif',
+  'Kriti Sanon',
+  'Neena Gupta',
+  'Radhika Madan',
+  'Ratna Pathak Shah',
+  'Reema Kagti',
+  'Rupali Ganguly',
+  'Seema Pahwa',
+  'Supriya Pathak',
+  'Vaishali Kasaravalli',
+  'Vandana Pathak',
+  'Zoya Akhtar',
+];
+
+// Gender could not be confirmed in the sources, so it is left open.
+const unconfirmed = [
+  'Aatish Kapadia',
+  'Abhishek Yadav',
+  'Amrit Raj Gupta',
+  'Chandan Kumar',
+  'Chandan Roy',
+  'Deepak Kumar Mishra',
+  'Faisal Malik',
+  'Master Manjunath',
+  'Nikhil Vijay',
+  'Pooja Ladha Surti',
+  'Raghav Subbu',
+  'Ranjan Raj',
+  'Sankalp Sadanah',
+  'Saurabh Khanna',
+  'Shreyas Jain',
+  'Vaibhav Raj Gupta',
+];
 
 /** Oldest first. The last ones open the home page. */
 export const movies = [
   {
-    title: 'Ret Ka Naksha',
-    poster: 'ret-ka-naksha.jpg',
+    title: 'Zindagi Na Milegi Dobara',
+    poster: 'zindagi-na-milegi-dobara.jpg',
     status: 'private',
     type: 'Film',
     language: 'Hindi',
-    releaseDate: '2025-11-14',
-    genres: ['Adventure', 'Drama'],
-    tags: ['desert', 'journey'],
-    storyLine:
-      'Three cousins follow a hand-drawn map across the dunes to find the well their grandfather never stopped talking about.',
-    director: 'devak',
-    writers: ['devak'],
-    cast: [
-      ['tanvika', 'Reva', true],
-      ['samarjit', 'Jaitra', false],
-    ],
-  },
-  {
-    title: 'Masala Dabba Mornings',
-    poster: 'masala-dabba-mornings.jpg',
-    type: 'TV Series',
-    language: 'Hindi',
-    releaseDate: '2021-06-07',
-    genres: ['Comedy', 'Family'],
-    tags: ['food', 'family', 'kitchen'],
-    storyLine:
-      'A radio cook goes on air from her own kitchen every morning, and the neighbours refuse to stay out of the recipe.',
-    director: 'pallavika',
-    writers: ['kaveri'],
-    cast: [
-      ['sulochana', 'Shanta Tai', true],
-      ['nihal', 'Bittu', false],
-      ['kaveri', 'Meenal', false],
-    ],
-    reviews: { asha: [8, 'Warm and very funny. Do not watch it hungry.'] },
-  },
-  {
-    title: 'Dhundhpur',
-    poster: 'dhundhpur.jpg',
-    type: 'Web Series',
-    language: 'Hindi',
-    releaseDate: '2022-10-21',
-    genres: ['Horror', 'Mystery'],
-    tags: ['mystery', 'village', 'night'],
-    storyLine:
-      'A census officer arrives in a village where every house is counted twice, and one of them is always lit.',
-    director: 'devak',
-    writers: ['devak', 'ahaan'],
-    cast: [
-      ['rudransh', 'Officer Madhav', true],
-      ['oorja', 'Nandini', true],
-    ],
-    reviews: {
-      kabir: [
-        7,
-        'The first four episodes are superb. The ending explains too much.',
-      ],
-      meher: [8, 'Scary without a single loud noise.'],
-    },
-  },
-  {
-    title: 'Amaltas Colony 12',
-    poster: 'amaltas-colony-12.jpg',
-    type: 'TV Series',
-    language: 'Hindi',
-    releaseDate: '2020-03-02',
-    genres: ['Drama', 'Family'],
-    tags: ['family', 'neighbours'],
-    storyLine:
-      'Twelve houses, one water tank and thirty years of unfinished arguments under the yellow trees.',
-    director: 'pallavika',
-    writers: ['pallavika', 'kaveri'],
-    cast: [
-      ['firoz', 'Mr. Batliwar', true],
-      ['sulochana', 'Kamla Bua', true],
-      ['ishani', 'Pihu', false],
-    ],
-    reviews: {
-      meher: [9, 'Feels like visiting relatives you actually like.'],
-      asha: [7, ''],
-    },
-  },
-  {
-    title: 'Pahadi Radio Club',
-    poster: 'pahadi-radio-club.jpg',
-    type: 'Film',
-    language: 'Hindi',
-    releaseDate: '2023-04-28',
-    genres: ['Music', 'Drama'],
-    tags: ['music', 'mountains', 'friendship'],
-    storyLine:
-      'Snow cuts off a hill town, so four schoolfriends repair an old transmitter and become its only station.',
-    director: 'kaveri',
-    writers: ['ahaan'],
-    cast: [
-      ['oorja', 'Simran', true],
-      ['ahaan', 'Lobsang', false],
-      ['firoz', 'Headmaster', false],
-    ],
-    reviews: {
-      kabir: [8, 'The songs stay with you for days.'],
-      asha: [9, 'Small story, big heart.'],
-    },
-  },
-  {
-    title: 'Midnight Tiffin Club',
-    poster: 'midnight-tiffin-club.jpg',
-    type: 'Web Series',
-    language: 'Hindi',
-    releaseDate: '2024-01-19',
+    releaseDate: '2011-07-15',
     genres: ['Comedy', 'Drama'],
-    tags: ['food', 'city', 'night'],
+    tags: ['friendship', 'road trip', 'spain'],
     storyLine:
-      'Night-shift workers start swapping home-cooked tiffins on a rooftop. Then somebody begins leaving notes inside them.',
-    director: 'kaveri',
-    writers: ['kaveri'],
+      'Three old schoolfriends drive across Spain before one of them marries. Each has to face something he has been avoiding.',
+    director: 'Zoya Akhtar',
+    writers: ['Zoya Akhtar', 'Reema Kagti'],
     cast: [
-      ['nihal', 'Chirag', true],
-      ['ishani', 'Zoya', true],
+      ['Hrithik Roshan', 'Arjun Saluja', true],
+      ['Abhay Deol', 'Kabir Dewan', true],
+      ['Farhan Akhtar', 'Imran Qureshi', true],
+      ['Katrina Kaif', 'Laila', false],
+      ['Kalki Koechlin', 'Natasha Arora', false],
     ],
-    reviews: {
-      meher: [9, 'The rooftop scenes are lovely.'],
-      kabir: [8, 'Light, honest and just the right length.'],
-      asha: [8, ''],
-    },
   },
   {
-    title: 'Boats of Mandvaa',
-    poster: 'boats-of-mandvaa.jpg',
-    type: 'Film',
-    language: 'Gujarati',
-    releaseDate: '2022-08-12',
-    genres: ['Drama', 'History'],
-    tags: ['sea', 'family', 'journey'],
-    storyLine:
-      'The last boatbuilder of a harbour town agrees to build one more ship, on the condition that his son sails it.',
-    director: 'samarjit',
-    writers: ['firoz', 'samarjit'],
-    cast: [
-      ['firoz', 'Harjivan', true],
-      ['samarjit', 'Kesar', true],
-      ['tanvika', 'Rami', false],
-    ],
-    reviews: {
-      meher: [9, 'Every frame could hang on a wall.'],
-      kabir: [7, 'Slow at the start, worth the wait.'],
-    },
-  },
-  {
-    title: 'The Nilgiri Ledger',
-    poster: 'the-nilgiri-ledger.jpg',
-    type: 'Web Series',
-    language: 'Tamil',
-    releaseDate: '2024-09-06',
-    genres: ['Crime', 'Thriller'],
-    tags: ['mystery', 'mountains'],
-    storyLine:
-      'An auditor finds the same signature in forty years of tea estate accounts. The man who signed them died in the first.',
-    director: 'devak',
-    writers: ['ahaan'],
-    cast: [
-      ['oorja', 'Inspector Yazhini', true],
-      ['firoz', 'The estate manager', false],
-      ['rudransh', 'Selvan', false],
-    ],
-    reviews: {
-      asha: [9, 'Accounting has never been this tense.'],
-      kabir: [9, 'Watched all of it in one night.'],
-    },
-  },
-  {
-    title: 'The Mango Heist',
-    poster: 'the-mango-heist.jpg',
-    type: 'Film',
+    title: 'Malgudi Days',
+    poster: 'malgudi-days.jpg',
+    type: 'TV Series',
     language: 'Hindi',
-    releaseDate: '2023-05-26',
-    genres: ['Comedy', 'Crime'],
-    tags: ['food', 'heist', 'village'],
+    releaseDate: '1986-09-24',
+    genres: ['Drama', 'Comedy'],
+    tags: ['small town', 'childhood'],
     storyLine:
-      'One prize-winning tree, one very proud landlord and a family who have waited eleven summers for a taste.',
-    director: 'pallavika',
-    writers: ['ahaan', 'kaveri'],
+      'Everyday stories from the small town of Malgudi, adapted from the work of R. K. Narayan. Many follow a schoolboy named Swami.',
+    director: 'Shankar Nag',
+    writers: [],
     cast: [
-      ['nihal', 'Guddu', true],
-      ['sulochana', 'Amma', true],
-      ['rudransh', 'The landlord', false],
+      ['Master Manjunath', 'Swami', true],
+      ['Girish Karnad', 'W. T. Srinivasan', false],
+      ['Vaishali Kasaravalli', "Swami's mother", false],
     ],
     reviews: {
-      asha: [8, 'The ladder scene alone is worth the ticket.'],
-      kabir: [7, 'Silly in the best way.'],
+      asha: [9, 'Gentle stories that I still go back to.'],
+    },
+  },
+  {
+    title: 'Khichdi',
+    poster: 'khichdi.jpg',
+    type: 'TV Series',
+    language: 'Hindi',
+    releaseDate: '2002-09-10',
+    genres: ['Comedy', 'Family'],
+    tags: ['sitcom', 'family'],
+    storyLine:
+      'The Parekhs share one ageing family house and very little common sense. The head of the family would like some peace, and never gets it.',
+    director: 'Aatish Kapadia',
+    writers: ['Aatish Kapadia'],
+    cast: [
+      ['Supriya Pathak', 'Hansa Parekh', true],
+      ['Rajeev Mehta', 'Praful Parekh', true],
+      ['Anang Desai', 'Tulsidas Parekh', true],
+      ['Vandana Pathak', 'Jayshree Parekh', false],
+      ['Jamnadas Majethia', 'Himanshu Seth', false],
+    ],
+    reviews: {
+      kabir: [8, 'The word games get me every time.'],
       meher: [8, ''],
     },
   },
   {
-    title: 'Aakhri Signal',
-    poster: 'aakhri-signal.jpg',
-    type: 'Film',
+    title: 'Sarabhai vs Sarabhai',
+    poster: 'sarabhai-vs-sarabhai.jpg',
+    type: 'TV Series',
     language: 'Hindi',
-    releaseDate: '2024-02-09',
-    genres: ['Thriller', 'Mystery'],
-    tags: ['train', 'night', 'mystery'],
+    releaseDate: '2004-11-01',
+    genres: ['Comedy', 'Family'],
+    tags: ['sitcom', 'family', 'mumbai'],
     storyLine:
-      'On his final night shift a signalman stops a train that is on no timetable, and its passengers ask him what year it is.',
-    director: 'devak',
-    writers: ['devak'],
+      'A well-to-do family in South Mumbai lives across the hall from its married son. Manners, thrift and poetry collide every day.',
+    director: 'Deven Bhojani',
+    writers: ['Aatish Kapadia'],
     cast: [
-      ['rudransh', 'Baburao', true],
-      ['tanvika', 'The passenger', true],
+      ['Satish Shah', 'Indravadan Sarabhai', true],
+      ['Ratna Pathak Shah', 'Maya Sarabhai', true],
+      ['Sumeet Raghavan', 'Sahil Sarabhai', false],
+      ['Rupali Ganguly', 'Monisha Sarabhai', true],
+      ['Rajesh Kumar', 'Rosesh Sarabhai', false],
     ],
     reviews: {
-      kabir: [9, 'I kept guessing until the last minute.'],
-      meher: [8, 'Two actors, one cabin, no dull moment.'],
+      asha: [9, 'Sharp writing and a wonderful family to visit.'],
+      meher: [9, 'The dinner table scenes are the best part.'],
     },
   },
   {
-    title: 'Paper Lantern Nagar',
-    poster: 'paper-lantern-nagar.jpg',
-    type: 'Film',
-    language: 'Marathi',
-    releaseDate: '2024-10-31',
-    genres: ['Family', 'Drama'],
-    tags: ['festival', 'family', 'city'],
+    title: 'Kota Factory',
+    poster: 'kota-factory.jpg',
+    type: 'Web Series',
+    language: 'Hindi',
+    releaseDate: '2019-04-16',
+    genres: ['Comedy', 'Drama'],
+    tags: ['students', 'friendship'],
     storyLine:
-      'A lantern maker has one week to light a whole neighbourhood, and a granddaughter who would rather sell it all online.',
-    director: 'pallavika',
-    writers: ['pallavika'],
+      'Sixteen-year-old Vaibhav moves to Kota to prepare for the IIT entrance exam. He finds long days, good friends and a teacher who listens.',
+    director: 'Raghav Subbu',
+    writers: ['Saurabh Khanna', 'Abhishek Yadav'],
     cast: [
-      ['sulochana', 'Aaji', true],
-      ['ishani', 'Tara', true],
-      ['ahaan', 'Omkar', false],
+      ['Mayur More', 'Vaibhav Pandey', true],
+      ['Jitendra Kumar', 'Jeetu Bhaiya', true],
+      ['Ranjan Raj', 'Balmukund Meena', false],
+      ['Alam Khan', 'Uday Gupta', false],
+      ['Ahsaas Channa', 'Shivangi Ranawat', false],
     ],
     reviews: {
-      asha: [9, 'Took my mother. We both cried.'],
-      meher: [8, 'Beautiful to look at, and the grandmother steals the film.'],
+      kabir: [8, 'Black and white suits the story well.'],
+      asha: [8, ''],
+    },
+  },
+  {
+    title: 'Gullak',
+    poster: 'gullak.jpg',
+    type: 'Web Series',
+    language: 'Hindi',
+    releaseDate: '2019-06-27',
+    genres: ['Comedy', 'Drama', 'Family'],
+    tags: ['family', 'small town'],
+    storyLine:
+      'Small stories from the home of the Mishra family, told by the clay piggy bank that has been listening all along.',
+    director: 'Amrit Raj Gupta',
+    writers: ['Nikhil Vijay'],
+    cast: [
+      ['Jameel Khan', 'Santosh Mishra', true],
+      ['Geetanjali Kulkarni', 'Shanti Mishra', true],
+      ['Vaibhav Raj Gupta', 'Anand Mishra', false],
+      ['Harsh Mayar', 'Aman Mishra', false],
+    ],
+    reviews: {
+      meher: [9, 'It sounds exactly like a family at home.'],
+      asha: [8, 'Short, warm episodes.'],
+    },
+  },
+  {
+    title: 'Panchayat',
+    poster: 'panchayat.jpg',
+    type: 'Web Series',
+    language: 'Hindi',
+    releaseDate: '2020-04-03',
+    genres: ['Comedy', 'Drama'],
+    tags: ['village', 'small town', 'friendship'],
+    storyLine:
+      'With few job offers, an engineering graduate becomes the secretary of a village council in Phulera. He slowly finds his place there.',
+    director: 'Deepak Kumar Mishra',
+    writers: ['Chandan Kumar'],
+    cast: [
+      ['Jitendra Kumar', 'Abhishek Tripathi', true],
+      ['Raghubir Yadav', 'Brij Bhushan Dubey', true],
+      ['Neena Gupta', 'Manju Devi', true],
+      ['Chandan Roy', 'Vikas Shukla', false],
+      ['Faisal Malik', 'Prahlad Pandey', false],
+    ],
+    reviews: {
+      kabir: [9, 'Calm, funny and full of small details.'],
+      meher: [8, 'I did not want to leave the village.'],
+      asha: [9, ''],
+    },
+  },
+  {
+    title: 'Bareilly Ki Barfi',
+    poster: 'bareilly-ki-barfi.jpg',
+    type: 'Film',
+    language: 'Hindi',
+    releaseDate: '2017-08-18',
+    genres: ['Comedy', 'Drama', 'Romance'],
+    tags: ['small town', 'books', 'romance'],
+    storyLine:
+      'In Bareilly, Bitti finds a novel whose heroine is just like her and sets out to meet its author. The man who really wrote it is not ready to say so.',
+    director: 'Ashwiny Iyer Tiwari',
+    writers: ['Nitesh Tiwari', 'Shreyas Jain'],
+    cast: [
+      ['Kriti Sanon', 'Bitti Mishra', true],
+      ['Ayushmann Khurrana', 'Chirag Dubey', true],
+      ['Rajkummar Rao', 'Pritam Vidrohi', true],
+      ['Pankaj Tripathi', 'Narottam Mishra', false],
+      ['Seema Pahwa', 'Susheela Mishra', false],
+    ],
+    reviews: {
+      asha: [8, 'Sweet, funny and very rewatchable.'],
+      meher: [8, 'The family scenes feel so familiar.'],
+      kabir: [7, ''],
+    },
+  },
+  {
+    title: 'Shiddat',
+    poster: 'shiddat.jpg',
+    type: 'Film',
+    language: 'Hindi',
+    releaseDate: '2021-10-01',
+    genres: ['Drama', 'Romance'],
+    tags: ['romance', 'journey', 'sea'],
+    storyLine:
+      'Jaggi falls for Kartika and refuses to let a border or a sea end the story. His journey also tests a couple he once looked up to.',
+    director: 'Kunal Deshmukh',
+    writers: ['Dheeraj Rattan', 'Pooja Ladha Surti', 'Shridhar Raghavan'],
+    cast: [
+      ['Sunny Kaushal', 'Jaggi', true],
+      ['Radhika Madan', 'Kartika Singh', true],
+      ['Mohit Raina', 'Gautam Sehgal', false],
+      ['Diana Penty', 'Ira Sharma Sehgal', false],
+    ],
+    reviews: {
+      kabir: [8, 'The songs carry the long journey well.'],
+      asha: [8, 'Big feelings from start to finish.'],
+      meher: [8, ''],
+    },
+  },
+  {
+    title: 'Saiyaara',
+    poster: 'saiyaara.jpg',
+    type: 'Film',
+    language: 'Hindi',
+    releaseDate: '2025-07-18',
+    genres: ['Musical', 'Romance', 'Drama'],
+    tags: ['music', 'romance'],
+    storyLine:
+      'Krish has the voice and Vaani has the words. Writing songs together brings them close, and then life asks much more of them.',
+    director: 'Mohit Suri',
+    writers: ['Sankalp Sadanah', 'Rohan Shankar'],
+    cast: [
+      ['Ahaan Panday', 'Krish Kapoor', true],
+      ['Aneet Padda', 'Vaani Batra', true],
+      ['Varun Badola', 'Ashok Kapoor', false],
+    ],
+    reviews: {
+      meher: [9, 'I had the title song on repeat for a week.'],
+      asha: [8, 'The music and the story fit together nicely.'],
       kabir: [8, ''],
     },
   },
   {
-    title: 'Monsoon Junction',
-    poster: 'monsoon-junction.jpg',
+    title: 'Yeh Jawaani Hai Deewani',
+    poster: 'yeh-jawaani-hai-deewani.jpg',
     type: 'Film',
     language: 'Hindi',
-    releaseDate: '2024-07-12',
-    genres: ['Romance', 'Drama'],
-    tags: ['train', 'rain', 'journey'],
+    releaseDate: '2013-05-31',
+    genres: ['Comedy', 'Romance'],
+    tags: ['friendship', 'romance', 'mountains', 'journey'],
     storyLine:
-      'Floods hold a long-distance train at a tiny station for three days. Two strangers share the only dry bench.',
-    director: 'kaveri',
-    writers: ['kaveri', 'ahaan'],
+      'A mountain trek turns four young people into close friends. Years later a wedding brings them together again, with different dreams.',
+    director: 'Ayan Mukerji',
+    writers: ['Ayan Mukerji', 'Hussain Dalal'],
     cast: [
-      ['ishani', 'Anvi', true],
-      ['samarjit', 'Vihan', true],
-      ['rudransh', 'The station master', false],
+      ['Ranbir Kapoor', 'Kabir "Bunny" Thapar', true],
+      ['Deepika Padukone', 'Naina Talwar', true],
+      ['Aditya Roy Kapur', 'Avinash "Avi" Arora', false],
+      ['Kalki Koechlin', 'Aditi Mehra', false],
     ],
     reviews: {
-      asha: [
-        9,
-        'A love story with patience. The rain deserves its own credit.',
-      ],
-      kabir: [8, 'Lovely chemistry, and a great station master.'],
-      meher: [9, 'I wanted the train to stay there.'],
-      member: [8, 'Simple and charming.'],
+      asha: [9, 'Makes me want to call my friends and pack a bag.'],
+      kabir: [8, 'The trek is my favourite part.'],
+      meher: [9, 'I watch it before every holiday.'],
+    },
+  },
+  {
+    title: 'Tamasha',
+    poster: 'tamasha.jpg',
+    type: 'Film',
+    language: 'Hindi',
+    releaseDate: '2015-11-27',
+    genres: ['Drama', 'Romance'],
+    tags: ['romance', 'stories', 'journey'],
+    storyLine:
+      'Two strangers meet in Corsica and agree to share only made-up stories. Back home, Tara looks for the man she met behind the one Ved has become.',
+    director: 'Imtiaz Ali',
+    writers: ['Imtiaz Ali'],
+    cast: [
+      ['Ranbir Kapoor', 'Ved Vardhan Sahni', true],
+      ['Deepika Padukone', 'Tara Maheshwari', true],
+      ['Piyush Mishra', 'The storyteller', false],
+      ['Javed Sheikh', 'Brij Mohan Sahni', false],
+    ],
+    reviews: {
+      asha: [9, 'A film about telling your own story. It stayed with me.'],
+      kabir: [8, 'The Corsica scenes and the songs are lovely.'],
+      meher: [9, 'Even better the second time.'],
+      member: [8, 'I liked how it plays with stories inside the story.'],
     },
   },
 ];
+
+const joinWords = words =>
+  words.length > 1
+    ? `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`
+    : words[0];
+
+const describe = name => {
+  const jobs = {
+    actor: movies.some(({ cast }) => cast.some(([actor]) => actor === name)),
+    director: movies.some(({ director }) => director === name),
+    writer: movies.some(({ writers }) => writers.includes(name)),
+  };
+  const text = joinWords(Object.keys(jobs).filter(job => jobs[job]));
+  return `${text[0].toUpperCase()}${text.slice(1)}.`;
+};
+
+const findGender = name => {
+  if (unconfirmed.includes(name)) return 'unspecified';
+  return women.includes(name) ? 'female' : 'male';
+};
+
+const names = new Set(
+  movies.flatMap(({ director, writers, cast }) => [
+    director,
+    ...writers,
+    ...cast.map(([name]) => name),
+  ])
+);
+
+/** Everyone credited above, described only by the work they are listed for. */
+export const people = [...names].map(name => ({
+  name,
+  gender: findGender(name),
+  about: describe(name),
+}));

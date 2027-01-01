@@ -37,7 +37,7 @@ const ActorCard = ({ actor }) => {
         className="size-20 rounded-md text-3xl"
       />
       <div className="min-w-0 flex-1">
-        <h3 className="truncate font-semibold" title={actor.name}>
+        <h3 className="line-clamp-2 font-semibold" title={actor.name}>
           {actor.name}
         </h3>
         <p className="line-clamp-2 text-sm text-subtle">{actor.about}</p>

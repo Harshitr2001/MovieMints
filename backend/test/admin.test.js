@@ -44,7 +44,7 @@ const uploadTrailer = (auth, file) =>
 
 const sendMovie = (request, auth, actorId, fields = {}) => {
   const form = {
-    title: 'Paper Lantern Nagar',
+    title: 'A New Movie',
     storyLine: 'A story',
     releaseDate: '2024-03-01',
     status: 'public',
@@ -83,7 +83,7 @@ test('an admin adds a movie with an uploaded trailer and poster, then deletes it
     auth,
     actor.id,
     { trailer: upload.body.trailer }
-  ).attach('poster', assetPath('posters/monsoon-junction.jpg'));
+  ).attach('poster', assetPath('posters/tamasha.jpg'));
   assert.equal(created.status, 201);
   assert.equal((await listUploads()).length, 2);
 
@@ -146,7 +146,7 @@ test('updating a movie can clear its director and add a first poster', async () 
     api.patch(`/api/movie/update/${movie.id}`),
     auth,
     movie.director.toString()
-  ).attach('poster', assetPath('posters/monsoon-junction.jpg'));
+  ).attach('poster', assetPath('posters/tamasha.jpg'));
 
   assert.equal(response.status, 200);
   const updated = await Movie.findById(movie.id);

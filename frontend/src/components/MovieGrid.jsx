@@ -12,7 +12,7 @@ const MovieCard = ({ movie }) => (
         className="transition-transform duration-300 group-hover:scale-105"
       />
     </div>
-    <h3 className="mt-2 truncate font-semibold" title={movie.title}>
+    <h3 className="mt-2 line-clamp-2 font-semibold" title={movie.title}>
       {movie.title}
     </h3>
     <Rating value={movie.reviews.ratingAvg} className="text-sm" />

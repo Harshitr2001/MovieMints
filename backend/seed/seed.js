@@ -8,12 +8,8 @@ import { Movie } from '../src/models/Movie.js';
 import { OneTimeToken } from '../src/models/OneTimeToken.js';
 import { Review } from '../src/models/Review.js';
 import { User } from '../src/models/User.js';
-import {
-  saveAvatar,
-  savePoster,
-  saveTrailer,
-} from '../src/services/storage.js';
-import { actors, DEMO_PASSWORD, movies, users } from './data.js';
+import { savePoster, saveTrailer } from '../src/services/storage.js';
+import { DEMO_PASSWORD, movies, people, users } from './data.js';
 
 const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
 
@@ -59,16 +55,8 @@ const createUsers = async () => {
 };
 
 const createActors = async () => {
-  const ids = {};
-  for (const [index, [key, actor]] of Object.entries(actors).entries()) {
-    const picture = `${String(index + 1).padStart(2, '0')}.jpg`;
-    const { _id } = await Actor.create({
-      ...actor,
-      avatar: await saveAvatar(asset('avatars', picture)),
-    });
-    ids[key] = _id;
-  }
-  return ids;
+  const actors = await Actor.create(people);
+  return Object.fromEntries(actors.map(({ name, _id }) => [name, _id]));
 };
 
 const createMovies = async (userIds, actorIds) => {
@@ -77,9 +65,9 @@ const createMovies = async (userIds, actorIds) => {
       status: 'public',
       ...movie,
       director: actorIds[movie.director],
-      writers: movie.writers.map(key => actorIds[key]),
-      cast: movie.cast.map(([key, roleAs, leadActor]) => ({
-        actor: actorIds[key],
+      writers: movie.writers.map(name => actorIds[name]),
+      cast: movie.cast.map(([name, roleAs, leadActor]) => ({
+        actor: actorIds[name],
         roleAs,
         leadActor,
       })),

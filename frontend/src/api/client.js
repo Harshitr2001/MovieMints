@@ -1,16 +1,9 @@
-import axios from "axios";
+import axios from 'axios';
 
-const client = axios.create({
-  // baseURL: "https://reviewmov.herokuapp.com/api",
-  baseURL:"http://localhost:5000/api"
-});
+const baseURL = import.meta.env.VITE_API_URL || '/api';
 
-client.interceptors.request.use(req => {
-  if (localStorage.getItem('auth-token')) {
-    req.headers.Authorization = `Bearer ${localStorage.getItem('auth-token')}`;
-  }
-  return req;
-});
+export const client = axios.create({ baseURL });
 
-
-export default client;
+/** Files stored by a local API have relative addresses. Hosted files pass through unchanged. */
+export const mediaUrl = url =>
+  url && new URL(url, new URL(baseURL, window.location.origin)).href;

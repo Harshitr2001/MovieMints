@@ -1,331 +1,176 @@
-import React, { useEffect, useState } from "react";
-import { useNotification } from "../../hooks";
-import {
-  languageOptions,
-  statusOptions,
-  typeOptions,
-} from "../../utils/options";
-import { commonInputClasses } from "../../utils/theme";
-import { validateMovie } from "../../utils/validator";
-import DirectorSelector from "../DirectorSelector";
-import CastForm from "../form/CastForm";
-import Submit from "../form/Submit";
-import GenresSelector from "../GenresSelector";
-import Label from "../Label";
-import LabelWithBadge from "../LabelWithBadge";
-import CastModal from "../models/CastModal";
-import GenresModal from "../models/GenresModal";
-import WritersModal from "../models/WritersModal";
-import PosterSelector from "../PosterSelector";
-import Selector from "../Selector";
-import TagsInput from "../TagsInput";
-import ViewAllBtn from "../ViewAllButton";
-import WriterSelector from "../WriterSelector";
+import { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { notified } from '../../store/notificationSlice';
+import { LANGUAGES, STATUSES, TYPES } from '../../utils/options';
+import { Button } from '../Button';
+import { SelectField, TextAreaField, TextField } from '../fields';
+import { ActorPicker } from './ActorPicker';
+import { CastEditor } from './CastEditor';
+import { Chip } from './Chip';
+import { GenrePicker } from './GenrePicker';
+import { ImagePicker } from './ImagePicker';
+import { TagsInput } from './TagsInput';
 
-const defaultMovieInfo = {
-  title: "",
-  storyLine: "",
+const TEXT_FIELDS = [
+  'title',
+  'storyLine',
+  'releaseDate',
+  'type',
+  'language',
+  'status',
+];
+
+const emptyMovie = {
+  title: '',
+  storyLine: '',
+  releaseDate: '',
+  type: '',
+  language: '',
+  status: '',
   tags: [],
-  cast: [],
-  director: {},
-  writers: [],
-  releseDate: "",
-  poster: null,
   genres: [],
-  type: "",
-  language: "",
-  status: "",
+  cast: [],
+  writers: [],
+  director: null,
 };
 
-export default function MovieForm({ busy, btnTitle="Submit", initialState, onSubmit }) {
-  const [movieInfo, setMovieInfo] = useState({ ...defaultMovieInfo });
-  const [showWritersModal, setShowWritersModal] = useState(false);
-  const [showCastModal, setShowCastModal] = useState(false);
-  const [selectedPosterForUI, setSelectedPosterForUI] = useState("");
-  const [showGenresModal, setShowGenresModal] = useState(false);
+const toFormValues = movie => ({
+  ...movie,
+  releaseDate: movie.releaseDate.slice(0, 10),
+});
 
-  const { updateNotification } = useNotification();
+/** The browser checks the plain fields. These are the ones it cannot know about. */
+const findMissing = ({ tags, genres, cast }) => {
+  if (!genres.length) return 'Please choose at least one genre';
+  if (!tags.length) return 'Please add at least one tag';
+  if (!cast.length) return 'Please add at least one cast member';
+  return null;
+};
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const { error } = validateMovie(movieInfo);
-    if (error) return updateNotification("error", error);
+const toFormData = ({ tags, genres, cast, writers, director, ...values }) => {
+  const data = new FormData();
+  for (const name of TEXT_FIELDS) data.append(name, values[name]);
+  data.append('tags', JSON.stringify(tags));
+  data.append('genres', JSON.stringify(genres));
+  data.append('writers', JSON.stringify(writers.map(({ id }) => id)));
+  data.append(
+    'cast',
+    JSON.stringify(
+      cast.map(({ profile, roleAs, leadActor }) => ({
+        actor: profile.id,
+        roleAs,
+        leadActor,
+      }))
+    )
+  );
+  if (director) data.append('director', director.id);
+  return data;
+};
 
-    // cast, tags, genres, writers
-    const { tags, genres, cast, writers, director, poster } = movieInfo;
+export const MovieForm = ({ movie, button, busy, onSubmit, children }) => {
+  const [values, setValues] = useState(() =>
+    movie ? toFormValues(movie) : emptyMovie
+  );
+  const [poster, setPoster] = useState(null);
+  const dispatch = useDispatch();
 
-    const formData = new FormData();
-    const finalMovieInfo = {
-      ...movieInfo,
-    };
+  const set = name => value =>
+    setValues(previous => ({ ...previous, [name]: value }));
 
-    finalMovieInfo.tags = JSON.stringify(tags);
-    finalMovieInfo.genres = JSON.stringify(genres);
+  const bind = name => ({
+    name,
+    value: values[name],
+    onChange: event => set(name)(event.target.value),
+    required: true,
+  });
 
-    const finalCast = cast.map((c) => ({
-      actor: c.profile.id,
-      roleAs: c.roleAs,
-      leadActor: c.leadActor,
-    }));
-    finalMovieInfo.cast = JSON.stringify(finalCast);
-
-    if (writers.length) {
-      const finalWriters = writers.map((w) => w.id);
-      finalMovieInfo.writers = JSON.stringify(finalWriters);
+  const addWriter = writer => {
+    if (values.writers.some(({ id }) => id === writer.id)) {
+      dispatch(notified('error', `${writer.name} is already a writer`));
+    } else {
+      set('writers')([...values.writers, writer]);
     }
+  };
 
-    if (director.id) finalMovieInfo.director = director.id;
-    if (poster) finalMovieInfo.poster = poster;
-
-    for (let key in finalMovieInfo) {
-      formData.append(key, finalMovieInfo[key]);
+  const handleSubmit = event => {
+    event.preventDefault();
+    const missing = findMissing(values);
+    if (missing) {
+      dispatch(notified('error', missing));
+      return;
     }
-
-    onSubmit(formData);
+    const data = toFormData(values);
+    if (poster) data.append('poster', poster);
+    onSubmit(data);
   };
-
-  const updatePosterForUI = (file) => {
-    const url = URL.createObjectURL(file);
-    setSelectedPosterForUI(url);
-  };
-
-  const handleChange = ({ target }) => {
-    const { value, name, files } = target;
-    if (name === "poster") {
-      const poster = files[0];
-      updatePosterForUI(poster);
-      return setMovieInfo({ ...movieInfo, poster });
-    }
-
-    setMovieInfo({ ...movieInfo, [name]: value });
-  };
-
-  const updateTags = (tags) => {
-    setMovieInfo({ ...movieInfo, tags });
-  };
-
-  const updateDirector = (profile) => {
-    setMovieInfo({ ...movieInfo, director: profile });
-  };
-
-  const updateCast = (castInfo) => {
-    const { cast } = movieInfo;
-    setMovieInfo({ ...movieInfo, cast: [...cast, castInfo] });
-  };
-
-  const updateGenres = (genres) => {
-    setMovieInfo({ ...movieInfo, genres });
-  };
-
-  const updateWriters = (profile) => {
-    const { writers } = movieInfo;
-    for (let writer of writers) {
-      if (writer.id === profile.id) {
-        return updateNotification(
-          "warning",
-          "This profile is already selected!"
-        );
-      }
-    }
-    setMovieInfo({ ...movieInfo, writers: [...writers, profile] });
-  };
-
-  const hideWritersModal = () => {
-    setShowWritersModal(false);
-  };
-
-  const displayWritersModal = () => {
-    setShowWritersModal(true);
-  };
-
-  const hideCastModal = () => {
-    setShowCastModal(false);
-  };
-
-  const displayCastModal = () => {
-    setShowCastModal(true);
-  };
-
-  const hideGenresModal = () => {
-    setShowGenresModal(false);
-  };
-
-  const displayGenresModal = () => {
-    setShowGenresModal(true);
-  };
-
-  const handleWriterRemove = (profileId) => {
-    const { writers } = movieInfo;
-    const newWriters = writers.filter(({ id }) => id !== profileId);
-    if (!newWriters.length) hideWritersModal();
-    setMovieInfo({ ...movieInfo, writers: [...newWriters] });
-  };
-
-  const handleCastRemove = (profileId) => {
-    const { cast } = movieInfo;
-    const newCast = cast.filter(({ profile }) => profile.id !== profileId);
-    if (!newCast.length) hideCastModal();
-    setMovieInfo({ ...movieInfo, cast: [...newCast] });
-  };
-
-  useEffect(() => {
-    if (initialState) {
-      setMovieInfo({
-        ...initialState,
-        releseDate: initialState.releseDate.split("T")[0],
-        poster: null,
-      });
-      setSelectedPosterForUI(initialState.poster);
-    }
-  }, [initialState]);
-
-  const {
-    title,
-    storyLine,
-    writers,
-    cast,
-    tags,
-    releseDate,
-    genres,
-    type,
-    language,
-    status,
-  } = movieInfo;
 
   return (
-    <>
-      <div onSubmit={handleSubmit} className="flex space-x-3">
-        <div className="w-[70%] space-y-5">
+    <form
+      onSubmit={handleSubmit}
+      className="grid gap-6 rounded-lg border border-line bg-secondary p-4 sm:p-6 lg:grid-cols-[2fr_1fr]"
+    >
+      <div className="space-y-5">
+        <TextField label="Title" maxLength={150} {...bind('title')} />
+        <TextAreaField
+          label="Story line"
+          maxLength={5000}
+          {...bind('storyLine')}
+        />
+        <TagsInput tags={values.tags} onChange={set('tags')} />
+        <GenrePicker genres={values.genres} onChange={set('genres')} />
+        {values.director ? (
           <div>
-            <Label htmlFor="title">Title</Label>
-            <input
-              id="title"
-              value={title}
-              onChange={handleChange}
-              name="title"
-              type="text"
-              className={
-                commonInputClasses + " border-b-2 font-semibold text-xl"
-              }
-              placeholder="Titanic"
-            />
+            <p className="mb-1.5 text-sm font-medium text-subtle">Director</p>
+            <Chip onRemove={() => set('director')(null)}>
+              {values.director.name}
+            </Chip>
           </div>
-
-          <div>
-            <Label htmlFor="storyLine">Story line</Label>
-            <textarea
-              value={storyLine}
-              onChange={handleChange}
-              name="storyLine"
-              id="storyLine"
-              className={commonInputClasses + " border-b-2 resize-none h-24"}
-              placeholder="Movie storyline..."
-            ></textarea>
-          </div>
-
-          <div>
-            <Label htmlFor="tags">Tags</Label>
-            <TagsInput value={tags} name="tags" onChange={updateTags} />
-          </div>
-
-          <DirectorSelector onSelect={updateDirector} />
-
-          <div className="">
-            <div className="flex justify-between">
-              <LabelWithBadge badge={writers.length} htmlFor="writers">
-                Writers
-              </LabelWithBadge>
-              <ViewAllBtn
-                onClick={displayWritersModal}
-                visible={writers.length}
+        ) : (
+          <ActorPicker label="Director" onPick={set('director')} />
+        )}
+        <div>
+          <ActorPicker label="Writers" onPick={addWriter} />
+          <div className="mt-2 flex flex-wrap gap-2">
+            {values.writers.map(writer => (
+              <Chip
+                key={writer.id}
+                onRemove={() =>
+                  set('writers')(
+                    values.writers.filter(other => other !== writer)
+                  )
+                }
               >
-                View All
-              </ViewAllBtn>
-            </div>
-            <WriterSelector onSelect={updateWriters} />
+                {writer.name}
+              </Chip>
+            ))}
           </div>
-
-          <div>
-            <div className="flex justify-between">
-              <LabelWithBadge badge={cast.length}>
-                Add Cast & Crew
-              </LabelWithBadge>
-              <ViewAllBtn onClick={displayCastModal} visible={cast.length}>
-                View All
-              </ViewAllBtn>
-            </div>
-            <CastForm onSubmit={updateCast} />
-          </div>
-
-          <input
-            type="date"
-            className={commonInputClasses + " border-2 rounded p-1 w-auto"}
-            onChange={handleChange}
-            name="releseDate"
-            value={releseDate}
-          />
-
-          <Submit
-            busy={busy}
-            value={btnTitle}
-            onClick={handleSubmit}
-            type="button"
-            
-          />
         </div>
-        <div className="w-[30%] space-y-5">
-          <PosterSelector
-            name="poster"
-            onChange={handleChange}
-            selectedPoster={selectedPosterForUI}
-            lable="Select poster"
-            accept="image/jpg, image/jpeg, image/png"
-          />
-          <GenresSelector badge={genres.length} onClick={displayGenresModal} />
-
-          <Selector
-            onChange={handleChange}
-            name="type"
-            value={type}
-            options={typeOptions}
-            label="Type"
-          />
-          <Selector
-            onChange={handleChange}
-            name="language"
-            value={language}
-            options={languageOptions}
-            label="Language"
-          />
-          <Selector
-            onChange={handleChange}
-            name="status"
-            value={status}
-            options={statusOptions}
-            label="Status"
-          />
-        </div>
+        <CastEditor cast={values.cast} onChange={set('cast')} />
       </div>
-
-      <WritersModal
-        onClose={hideWritersModal}
-        visible={showWritersModal}
-        profiles={writers}
-        onRemoveClick={handleWriterRemove}
-      />
-
-      <CastModal
-        onClose={hideCastModal}
-        casts={cast}
-        visible={showCastModal}
-        onRemoveClick={handleCastRemove}
-      />
-      <GenresModal
-        onSubmit={updateGenres}
-        visible={showGenresModal}
-        onClose={hideGenresModal}
-        previousSelection={genres}
-      />
-    </>
+      <div className="space-y-5">
+        {children}
+        <div>
+          <p className="mb-1.5 text-sm font-medium text-subtle">Poster</p>
+          <ImagePicker
+            label="Choose a wide poster, up to 5 MB"
+            file={poster}
+            currentUrl={movie?.poster}
+            onPick={setPoster}
+            className="aspect-video w-full"
+          />
+        </div>
+        <SelectField label="Type" options={TYPES} {...bind('type')} />
+        <SelectField
+          label="Language"
+          options={LANGUAGES}
+          {...bind('language')}
+        />
+        <SelectField label="Status" options={STATUSES} {...bind('status')} />
+        <TextField label="Release date" type="date" {...bind('releaseDate')} />
+        <Button type="submit" busy={busy} className="w-full">
+          {button}
+        </Button>
+      </div>
+    </form>
   );
-}
+};

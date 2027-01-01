@@ -1,133 +1,47 @@
-.spin-button-none::-webkit-outer-spin-button,
-.spin-button-none::-webkit-inner-spin-button {
-  appearance: none;
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #171717;
+  --color-secondary: #272727;
+  --color-line: #404040;
+  --color-subtle: #a3a3a3;
+  --color-star: #fbbf24;
 }
 
-
-
-.spin-button-none[type="number"] {
-  -moz-appearance: textfield;
-}
-
-.bounce-custom {
-  animation: bounce-custom 0.5s;
-}
-@keyframes bounce-custom {
-  from,
-  to {
-    transform: scale(1, 1);
+@layer base {
+  html {
+    color-scheme: dark;
   }
-  25% {
-    transform: scale(0.9, 1.1);
-  }
-  50% {
-    transform: scale(1.1, 0.9);
-  }
-  75% {
-    transform: scale(0.95, 1.05);
-  }
-}
 
-.animate-scale {
-  transform-origin: 0% 0%;
-  animation: scale 0.2s;
-}
-
-.animate-scale-reverse {
-  transform-origin: 0% 0%;
-  animation: scale 0.2s reverse forwards;
-}
-
-@keyframes scale {
-  0% {
-    transform: scaleY(0);
+  body {
+    @apply bg-primary text-white antialiased;
   }
-  100% {
-    transform: scaleY(1);
+
+  button:not(:disabled),
+  summary {
+    @apply cursor-pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-star;
+  }
+
+  dialog::backdrop {
+    @apply bg-black/70 backdrop-blur-sm;
+  }
+
+  body:has(dialog[open]) {
+    @apply overflow-hidden;
   }
 }
 
-.custom-scroll-bar::-webkit-scrollbar {
-  width: 2px;
-  height: 2px;
+@utility field {
+  @apply block w-full rounded-md border border-line bg-primary px-3 py-2 text-white transition-colors placeholder:text-neutral-500 hover:border-neutral-500;
 }
 
-
-.custom-scroll-bar::-webkit-scrollbar-track {
-  background: #222222;
-}
-
-.custom-scroll-bar::-webkit-scrollbar-thumb {
-  background: rgb(224, 201, 251);
-}
-
-
-.custom-scroll-bar::-webkit-scrollbar-thumb:hover {
-  background: rgb(143, 190, 245);
-}
-
-
-.slide-in-from-right {
-  animation: slideInFromRight 0.5s ease-in;
-}
-
-.slide-out-to-left {
-  animation: slideOutToLeft 0.5s ease-in;
-}
-
-.slide-in-from-left {
-  animation: slideInFromLeft 0.5s ease-in;
-}
-
-.slide-out-to-right {
-  animation: slideOutToRight 0.5s ease-in;
-}
-
-@keyframes slideInFromRight {
-  from {
-    transform: translateX(100%);
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
-  to {
-    transform: translateX(0%);
-  }
-}
-
-@keyframes slideOutToLeft {
-  from {
-    transform: translateX(0%);
-  }
-  to {
-    transform: translateX(-100%);
-  }
-}
-
-@keyframes slideInFromLeft {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(0%);
-  }
-}
-
-@keyframes slideOutToRight {
-  from {
-    transform: translateX(0%);
-  }
-  to {
-    transform: translateX(100%);
-  }
-}
-
-
-
-@tailwind base;
-@tailwind components;
-
-@tailwind utilities;
-
-
-
-html {
-  @apply text-white
 }

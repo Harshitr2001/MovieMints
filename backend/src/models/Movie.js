@@ -3,11 +3,17 @@ import { GENRES, MOVIE_STATUSES } from '../utils/constants.js';
 
 const { ObjectId } = mongoose.Schema.Types;
 
+/** Pictures from TMDB stay on its servers, so there is no stored file to remember. */
+const isStoredFile = function () {
+  return this.source !== 'tmdb';
+};
+
 const posterSchema = new mongoose.Schema(
   {
     url: { type: String, required: true },
-    public_id: { type: String, required: true },
-    // Smaller copies of the poster, made by Cloudinary.
+    public_id: { type: String, required: isStoredFile },
+    source: { type: String, enum: ['tmdb'] },
+    // Smaller copies of the poster, from Cloudinary or TMDB.
     responsive: [String],
   },
   { _id: false }

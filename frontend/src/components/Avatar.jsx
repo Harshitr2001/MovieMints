@@ -22,9 +22,9 @@ const getColor = name => {
   return COLORS[sum % COLORS.length];
 };
 
-/** Shows the picture, or the initials of the name when there is none. */
+/** Shows the top of the picture, where the face is in a portrait, or the initials of the name when there is none. */
 export const Avatar = ({ name, src, className = '' }) => {
-  const shape = `aspect-square shrink-0 object-cover ${className}`;
+  const shape = `aspect-square shrink-0 object-cover object-top ${className}`;
   return src ? (
     <img src={mediaUrl(src)} alt="" className={shape} />
   ) : (

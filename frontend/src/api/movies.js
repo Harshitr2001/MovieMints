@@ -5,6 +5,7 @@ const onSuccess = tags => (result, error) => (error ? [] : tags);
 export const {
   useGetLatestUploadsQuery,
   useGetTopRatedQuery,
+  useGetImageCreditsQuery,
   useGetMovieQuery,
   useGetRelatedMoviesQuery,
   useSearchPublicMoviesQuery,
@@ -28,6 +29,10 @@ export const {
       query: type => ({ url: '/movie/top-rated', params: { type } }),
       transformResponse: ({ movies }) => movies,
       providesTags: ['Movie', 'Review'],
+    }),
+    getImageCredits: build.query({
+      query: () => '/movie/image-credits',
+      providesTags: ['Movie', 'Actor'],
     }),
     getMovie: build.query({
       query: id => `/movie/single/${id}`,

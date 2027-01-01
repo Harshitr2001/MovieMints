@@ -54,8 +54,8 @@ and review them, and an admin manages the catalogue.
 
 The movie titles, cast and crew credits and release dates are real and belong to their owners.
 They were checked on Wikipedia and Wikidata. The storylines, artwork, trailers, reviews and ratings
-are demo content: every trailer is the same placeholder clip, and no official posters or photos are
-used. This project is not affiliated with the films or the people in them.
+are demo content: every trailer is the same placeholder clip, and the repository holds no official
+posters or photos. This project is not affiliated with the films or the people in them.
 
 ## Tech stack
 
@@ -105,6 +105,23 @@ npm run dev       # http://localhost:4162
 The seed refuses to run unless `NODE_ENV=development`, uploads are local and the database is the local
 `moviemints`.
 
+### Optional: real pictures from TMDB
+
+The seed can show real movie pictures and photos of people from [TMDB](https://www.themoviedb.org).
+
+1. Create a free TMDB account and ask for a key at https://www.themoviedb.org/settings/api. The free key is for
+   non-commercial use.
+2. Put the API key or the API Read Access Token in `backend/.env` as `TMDB_API_KEY`.
+3. Run `npm run seed` again. It prints one line that says which pictures were used.
+
+Only the addresses of the pictures are saved, and the browser loads them from TMDB. A title or person without a
+match keeps the original artwork or initials, and so does everything when there is no key or TMDB does not answer.
+TMDB does not allow its data to be kept for more than six months, so run the seed again before then. To stop using
+TMDB, empty the key and run the seed.
+
+While TMDB pictures are in use, every page shows the credit that TMDB requires. This website uses TMDB and the TMDB
+APIs but is not endorsed, certified, or otherwise approved by TMDB.
+
 ## Environment variables
 
 `backend/.env`
@@ -118,6 +135,7 @@ The seed refuses to run unless `NODE_ENV=development`, uploads are local and the
 | `FRONTEND_URL` | Always | Web app address, for email links and CORS |
 | `SMTP_EMAIL`, `SMTP_PASSWORD` | Production | Gmail sender and its app password |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Production | Posters, trailers and actor pictures |
+| `TMDB_API_KEY` | Optional | Real pictures in the demo data, only read by `npm run seed` |
 
 The API stops at startup with a clear message when a required value is missing.
 
@@ -166,7 +184,7 @@ The API cannot create an admin. After signing up, set `role` to `admin` on that 
 | `backend` | `npm run dev` | Starts the API and restarts it on changes |
 | `backend` | `npm start` | Starts the API |
 | `backend` | `npm run seed` | Replaces the local data with demo data |
-| `backend` | `npm test` | Tests login, codes, admin access, uploads and reviews in `moviemints_test` |
+| `backend` | `npm test` | Tests login, codes, admin access, uploads, reviews and TMDB pictures in `moviemints_test` |
 | `backend` | `npm run lint` | Lints the API |
 | `frontend` | `npm run dev` | Starts the web app |
 | `frontend` | `npm run build` | Builds the web app into `build` |

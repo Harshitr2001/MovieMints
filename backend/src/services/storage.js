@@ -84,7 +84,10 @@ const storage =
 
 export const { saveAvatar, savePoster, saveTrailer } = storage;
 
-/** A file left behind is harmless, so a failed delete is logged and does not fail the request. */
+/**
+ * Pictures from TMDB have no public_id, as they were never stored here.
+ * A file left behind is harmless, so a failed delete is logged and does not fail the request.
+ */
 const removeQuietly = async (remove, file) => {
   if (!file?.public_id) return;
   try {

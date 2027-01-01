@@ -125,6 +125,15 @@ export const getLatestUploads = async (req, res) => {
   res.json({ movies: movies.map(serializeMovieSummary) });
 };
 
+/** TMDB has to be credited while any of its pictures are shown. */
+export const getImageCredits = async (req, res) => {
+  const [movie, actor] = await Promise.all([
+    Movie.exists({ 'poster.source': 'tmdb' }),
+    Actor.exists({ 'avatar.source': 'tmdb' }),
+  ]);
+  res.json({ tmdb: Boolean(movie || actor) });
+};
+
 export const getSingleMovie = async (req, res) => {
   const movie = await findVisibleMovie(req.valid.movieId, req.user);
 

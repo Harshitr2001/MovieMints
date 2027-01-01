@@ -7,7 +7,11 @@ const actorSchema = new mongoose.Schema(
     gender: { type: String, trim: true, required: true },
     avatar: {
       type: new mongoose.Schema(
-        { url: String, public_id: String },
+        {
+          url: String,
+          public_id: String,
+          source: { type: String, enum: ['tmdb'] },
+        },
         { _id: false }
       ),
     },

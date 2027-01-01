@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE = 'BMDB | MovieMints';
+const SITE = 'MovieMints';
 
 export const usePageTitle = title => {
   useEffect(() => {

@@ -28,12 +28,12 @@ export const SearchForm = ({
         value={text}
         maxLength={100}
         onChange={event => setText(event.target.value)}
-        className="field pr-10"
+        className="field pr-9"
       />
       <button
         type="submit"
         aria-label="Search"
-        className="absolute inset-y-0 right-0 grid w-10 place-items-center text-lg text-subtle hover:text-white"
+        className="absolute inset-y-0 right-0 grid w-9 place-items-center text-lg text-subtle hover:text-white"
       >
         <AiOutlineSearch />
       </button>

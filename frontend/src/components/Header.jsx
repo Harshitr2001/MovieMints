@@ -14,9 +14,9 @@ export const Header = () => {
 
   return (
     <header className="border-b border-line bg-secondary">
-      <div className="mx-auto flex max-w-screen-xl items-center gap-3 px-4 py-3 sm:gap-6">
-        <Link to="/" className="text-xl font-bold tracking-wide">
-          BMDB
+      <div className="mx-auto flex max-w-screen-xl items-center gap-2 px-4 py-3 sm:gap-6">
+        <Link to="/" className="text-lg font-bold sm:text-xl sm:tracking-wide">
+          MovieMints
         </Link>
         <SearchForm
           key={title}

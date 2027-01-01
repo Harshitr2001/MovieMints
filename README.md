@@ -1,7 +1,7 @@
 # MovieMints
 
 A Bollywood movie review app. Visitors browse movies and series with their cast and trailers, members rate
-and review them, and an admin manages the catalogue. Inside the app the name is BMDB.
+and review them, and an admin manages the catalogue.
 
 ![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)
 ![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-2-764ABC?logo=redux&logoColor=white)

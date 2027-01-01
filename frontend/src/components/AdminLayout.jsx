@@ -30,9 +30,9 @@ const Sidebar = () => {
     >
       <Link
         to="/"
-        className="mr-auto px-1 text-xl font-bold tracking-wide lg:mr-0 lg:mb-6 lg:px-3 lg:text-3xl"
+        className="mr-auto px-1 text-lg font-bold sm:text-xl sm:tracking-wide lg:mr-0 lg:mb-6 lg:px-3 lg:text-2xl"
       >
-        BMDB
+        MovieMints
       </Link>
       <NavLink to="/" end className={navItemClass}>
         <AiOutlineHome aria-hidden className="max-sm:hidden" />

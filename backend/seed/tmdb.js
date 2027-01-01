@@ -1,5 +1,6 @@
 const API = 'https://api.themoviedb.org/3/';
 const TIME_LIMIT = 20_000;
+const MAX_ATTEMPTS = 6;
 
 /** Its message is written here, so it can be printed without showing the key. */
 class TmdbError extends Error {}
@@ -13,6 +14,17 @@ const authorize = (url, key) => {
   return { Authorization: `Bearer ${key}` };
 };
 
+/** Some networks drop a share of the connections to TMDB, so a dropped one is tried again. */
+const fetchWithRetry = async (url, options) => {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await fetch(url, options);
+    } catch (error) {
+      if (attempt === MAX_ATTEMPTS || options.signal.aborted) throw error;
+    }
+  }
+};
+
 const createClient = (key, timeLimit) => {
   const signal = AbortSignal.timeout(timeLimit);
 
@@ -20,7 +32,7 @@ const createClient = (key, timeLimit) => {
     const url = new URL(path, API);
     url.search = new URLSearchParams(params);
     const headers = { Accept: 'application/json', ...authorize(url, key) };
-    const response = await fetch(url, { headers, signal });
+    const response = await fetchWithRetry(url, { headers, signal });
     if (response.status === 401) throw new TmdbError('the key was refused');
     if (!response.ok) {
       throw new TmdbError(`${path} answered with ${response.status}`);

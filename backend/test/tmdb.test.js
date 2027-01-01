@@ -117,6 +117,21 @@ test('both kinds of TMDB key are sent the way TMDB expects', async t => {
   }
 });
 
+test('a dropped connection to TMDB is tried again', async t => {
+  const dropped = new Set();
+  const { mock } = mockTmdb(t, path => {
+    if (!dropped.has(path)) {
+      dropped.add(path);
+      throw new TypeError('fetch failed');
+    }
+    return Response.json(answer(path));
+  });
+  const { summary } = await loadPictures(API_KEY, movies);
+
+  assert.match(summary, /^Pictures: TMDB, for 2 of 12 titles/);
+  assert.equal(mock.callCount(), (movies.length + 1) * 2);
+});
+
 test('without a key the seed uses the original artwork and calls nobody', async t => {
   const { mock } = mockTmdb(t);
   const { summary, ...pictures } = await loadPictures(undefined, movies);

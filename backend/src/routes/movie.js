@@ -26,6 +26,7 @@ movieRoutes.get(
   validate(...latestChecks),
   movie.getLatestUploads
 );
+movieRoutes.get('/image-credits', movie.getImageCredits);
 movieRoutes.get('/top-rated', validate(...typeChecks), movie.getTopRatedMovies);
 movieRoutes.get(
   '/search-public',

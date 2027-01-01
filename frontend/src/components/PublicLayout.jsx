@@ -1,6 +1,7 @@
 import { Link, Outlet, useLocation } from 'react-router';
 import { useSession } from '../hooks/useSession';
 import { Header } from './Header';
+import { ImageCredits } from './ImageCredits';
 
 const VERIFICATION_PAGE = '/auth/verification';
 
@@ -27,5 +28,6 @@ export const PublicLayout = () => (
     <main className="mx-auto max-w-screen-xl px-4 py-6">
       <Outlet />
     </main>
+    <ImageCredits />
   </>
 );

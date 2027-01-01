@@ -60,10 +60,11 @@ const unconfirmed = [
   'Vaibhav Raj Gupta',
 ];
 
-/** Oldest first. The last ones open the home page. */
+/** Oldest first. The last ones open the home page. `tmdb` is the title's address on themoviedb.org. */
 export const movies = [
   {
     title: 'Zindagi Na Milegi Dobara',
+    tmdb: 'movie/61202',
     poster: 'zindagi-na-milegi-dobara.jpg',
     status: 'private',
     type: 'Film',
@@ -85,6 +86,7 @@ export const movies = [
   },
   {
     title: 'Malgudi Days',
+    tmdb: 'tv/15211',
     poster: 'malgudi-days.jpg',
     type: 'TV Series',
     language: 'Hindi',
@@ -106,6 +108,7 @@ export const movies = [
   },
   {
     title: 'Khichdi',
+    tmdb: 'tv/91511',
     poster: 'khichdi.jpg',
     type: 'TV Series',
     language: 'Hindi',
@@ -130,6 +133,7 @@ export const movies = [
   },
   {
     title: 'Sarabhai vs Sarabhai',
+    tmdb: 'tv/4165',
     poster: 'sarabhai-vs-sarabhai.jpg',
     type: 'TV Series',
     language: 'Hindi',
@@ -154,6 +158,7 @@ export const movies = [
   },
   {
     title: 'Kota Factory',
+    tmdb: 'tv/89113',
     poster: 'kota-factory.jpg',
     type: 'Web Series',
     language: 'Hindi',
@@ -178,6 +183,7 @@ export const movies = [
   },
   {
     title: 'Gullak',
+    tmdb: 'tv/90966',
     poster: 'gullak.jpg',
     type: 'Web Series',
     language: 'Hindi',
@@ -201,6 +207,7 @@ export const movies = [
   },
   {
     title: 'Panchayat',
+    tmdb: 'tv/101352',
     poster: 'panchayat.jpg',
     type: 'Web Series',
     language: 'Hindi',
@@ -226,6 +233,7 @@ export const movies = [
   },
   {
     title: 'Bareilly Ki Barfi',
+    tmdb: 'movie/467106',
     poster: 'bareilly-ki-barfi.jpg',
     type: 'Film',
     language: 'Hindi',
@@ -251,6 +259,7 @@ export const movies = [
   },
   {
     title: 'Shiddat',
+    tmdb: 'movie/824744',
     poster: 'shiddat.jpg',
     type: 'Film',
     language: 'Hindi',
@@ -275,6 +284,7 @@ export const movies = [
   },
   {
     title: 'Saiyaara',
+    tmdb: 'movie/1241634',
     poster: 'saiyaara.jpg',
     type: 'Film',
     language: 'Hindi',
@@ -298,6 +308,7 @@ export const movies = [
   },
   {
     title: 'Yeh Jawaani Hai Deewani',
+    tmdb: 'movie/185008',
     poster: 'yeh-jawaani-hai-deewani.jpg',
     type: 'Film',
     language: 'Hindi',
@@ -322,6 +333,7 @@ export const movies = [
   },
   {
     title: 'Tamasha',
+    tmdb: 'movie/339274',
     poster: 'tamasha.jpg',
     type: 'Film',
     language: 'Hindi',

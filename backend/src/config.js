@@ -73,6 +73,8 @@ export const loadConfig = source => {
     databaseUrl,
     jwtSecret,
     frontendUrl,
+    // Only read by the seed.
+    tmdbApiKey: read('TMDB_API_KEY'),
     mail: {
       mode: hasEmail ? 'smtp' : 'console',
       user: read('SMTP_EMAIL'),

@@ -13,6 +13,7 @@ import {
 import { useSession } from '../hooks/useSession';
 import { ActorModal } from './admin/ActorModal';
 import { Button, ButtonLink } from './Button';
+import { ImageCredits } from './ImageCredits';
 import { SearchForm } from './SearchForm';
 
 const navItemClass = ({ isActive }) =>
@@ -98,6 +99,7 @@ export const AdminLayout = () => (
     <main className="mx-auto w-full max-w-screen-xl min-w-0 p-4 lg:p-6">
       <Toolbar />
       <Outlet />
+      <ImageCredits />
     </main>
   </div>
 );

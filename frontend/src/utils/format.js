@@ -12,7 +12,7 @@ export const formatDate = date =>
     timeZone: 'UTC',
   });
 
-/** Prefers the medium copy made by Cloudinary over the full poster. */
+/** Prefers the medium copy made by Cloudinary or TMDB over the full poster. */
 export const getSmallPoster = ({ poster, responsivePosters = [] }) =>
   mediaUrl(
     responsivePosters.length > 2
